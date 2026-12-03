@@ -1,11 +1,3 @@
-export const indicators = [
-  { condition: "Publicar por título único y distinguir los proyectos ficticios.", link: "Ver qué se cuenta", case: "AUD01" },
-  { condition: "Mostrar cuántas películas reportan cada dato financiero.", link: "Ver cobertura por dato", case: "AUD04" },
-  { condition: "Mostrar la media de montos informados con su cobertura.", link: "Revisar el promedio", case: "AUD03" },
-  { condition: "Contar cada título una vez dentro de cada país.", link: "Cómo contar por país", case: "AUD06" },
-  { condition: "Mostrar nota y votos. Probar 50 para preselección.", link: "Comparar umbrales", case: "AUD07" },
-] as const
-
 export const evidenceTopics = [
   { label: "Catálogo y alcance", cases: ["AUD01", "AUD06", "AUD08"] },
   { label: "Presupuesto y taquilla", cases: ["AUD03", "AUD04", "AUD12"] },

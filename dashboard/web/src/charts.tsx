@@ -48,11 +48,12 @@ export function ComparisonChart({ rows, unit, alternateIndex }: { rows: ChartRow
   </ChartContainer>
 }
 
-export function CountryChart({ rows }: { rows: ChartRow[] }) {
+export function CountryChart({ rows, highlighted }: { rows: ChartRow[]; highlighted?: string }) {
   if (!rows.length) return <div className="chart-empty short">Sin países informados para esta cohorte.</div>
 
+  const top = rows.slice(0, 5)
   return <ChartContainer config={config} className="chart country-chart" initialDimension={{ width: 540, height: 178 }}>
-    <BarChart accessibilityLayer layout="vertical" data={rows.slice(0, 5)} margin={{ top: 2, right: 57, bottom: 0, left: 1 }}>
+    <BarChart accessibilityLayer layout="vertical" data={top} margin={{ top: 2, right: 57, bottom: 0, left: 1 }}>
       <XAxis type="number" hide domain={[0, "dataMax"]} />
       <YAxis type="category" dataKey="label" width={89} tickLine={false} axisLine={false} interval={0} />
       <ChartTooltip content={<ChartTooltipContent hideLabel hideIndicator formatter={(_v, _n, item) => {
@@ -60,6 +61,8 @@ export function CountryChart({ rows }: { rows: ChartRow[] }) {
         return <span>{row.label} · <strong>{row.display}</strong> títulos</span>
       }} />} />
       <Bar dataKey="value" fill="var(--color-value)" radius={[0, 4, 4, 0]} barSize={15} isAnimationActive={false}>
+        {top.map(row => <Cell key={row.label} fill={row.label === highlighted ? "var(--chart-orange)" : "var(--color-value)"}
+          stroke={row.label === highlighted ? "var(--chart-orange-edge)" : undefined} />)}
         <LabelList dataKey="display" position="right" offset={8} fill="#304a67" fontSize={11} />
       </Bar>
     </BarChart>

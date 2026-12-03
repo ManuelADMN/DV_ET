@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
-import { Activity, ArrowDownToLine, ArrowRight, BarChart3, ChevronDown, CircleCheck, Database, Film,
+import { Activity, ArrowDownToLine, ArrowRight, BarChart3, ChevronDown, CircleCheck, Film,
   Globe2, Layers3, LayoutDashboard, ListChecks, Menu, ScanLine, ShieldAlert, SlidersHorizontal, Star, Wallet } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { ComparisonChart, CountryChart, CoverageChart, integer } from "./charts"
-import { caseTitles, decisions, evidenceTopics, indicators } from "./decisions"
+import { caseTitles, decisions, evidenceTopics } from "./decisions"
 import type { Cell, Filter, Snapshot, View } from "./types"
 import "./styles.css"
 
 const filters = { origin: ["origen", "Origen"], format: ["formato", "Formato"], year: ["anio", "Año"], country: ["pais", "País"] } as const
 const views = [
-  { id: "dictamen", title: "Dictamen", icon: LayoutDashboard },
+  { id: "dictamen", title: "Resumen", icon: LayoutDashboard },
   { id: "evidencia", title: "Evidencia", icon: ScanLine },
   { id: "escenarios", title: "Escenarios", icon: SlidersHorizontal },
 ] as const
@@ -108,7 +108,7 @@ function Filters({ data, navigate }: { data: Snapshot; navigate: Navigate }) {
         </div>
       </form>
     </details>
-    <p className="scope-note" id="active-scope">Cohorte <span>{data.query.filters.join(" · ")}</span></p>
+    <p className="scope-note" id="active-scope">Selección <span>{data.query.filters.join(" · ")}</span></p>
   </div>
 }
 
@@ -116,13 +116,12 @@ function Panel({ title, note, action, children, id }: { title: string; note?: st
   return <Card className="panel" id={id}><div className="panel-head"><div><h2>{title}</h2>{note && <p>{note}</p>}</div>{action}</div>{children}</Card>
 }
 
-function Budget({ data, routes }: { data: Snapshot; routes?: Routes }) {
+function Budget({ data }: { data: Snapshot }) {
   const c = data.contrast
-  return <Panel id="aud03-contraste" title="¿Qué cambia al excluir faltantes?" note={`Muestra auditada fija · ${c.reported}/${c.total} películas con presupuesto (${c.share}) · M USD`}
-    action={routes && <Route className="icon-button" routes={routes} changes={{ vista: "evidencia", caso: "AUD03", pagina: null }} focus="page-title"><span className="sr-only">Abrir evidencia AUD03</span><ArrowRight size={17} /></Route>}>
+  return <Panel id="aud03-contraste" title="Presupuesto promedio según tratamiento de faltantes" note={`Muestra auditada fija · ${c.reported}/${c.total} películas con presupuesto (${c.share}) · M USD`}>
     <div className="contrast-values">{c.rows.map((row, i) => <div key={row.label} data-alternate={i === 0}><strong>{row.display}</strong><span>{row.label} · {row.base}</span></div>)}</div>
     <ComparisonChart rows={c.rows} unit="M USD" alternateIndex={0} />
-    {!routes && <p className="panel-note">Tratar montos desconocidos como cero reduce el promedio, aunque el total de dinero informado sea el mismo.</p>}
+    <p className="panel-note">Tratar montos desconocidos como cero reduce el promedio, aunque el total de dinero informado sea el mismo.</p>
   </Panel>
 }
 
@@ -140,58 +139,59 @@ function ClaimTable({ data, routes }: { data: Snapshot; routes: Routes }) {
 
 function Overview({ data, routes }: { data: Snapshot; routes: Routes }) {
   const p = data.presence
+  const country = data.query.country ? data.query.filters[3] : p.rows[0]?.label
+  const cards = [
+    { title: "Títulos únicos", link: "Ver detalle del catálogo", target: "caso-auditado" },
+    { title: "Cobertura de presupuesto", link: "Ver cobertura por dato", target: "cobertura-financiera" },
+    { title: "Presupuesto medio", link: "Ver detalle del presupuesto", target: "cobertura-financiera" },
+    { title: country ? `Títulos en ${country}` : "Títulos por país", link: "Ver títulos por país", target: "titulos-por-pais" },
+    { title: "Nota más alta", link: "Ver películas mejor valoradas", target: "peliculas-valoradas" },
+  ]
   return <div className="body-grid">
-    <section className="decision-banner" id="decisiones" aria-labelledby="decision-title">
-      <div>
-        <p className="decision-label">Recomendación para uso interno</p>
-        <h2 id="decision-title">Publicar cinco indicadores con condiciones</h2>
-        <p>Retirar las lecturas de audiencia, disponibilidad, doblaje y retorno de series.</p>
-      </div>
-      <Route className="button secondary" routes={routes} changes={{ vista: "evidencia", caso: "AUD05", pagina: null }} focus="caso-auditado">Revisar usos a retirar <ArrowRight size={16} /></Route>
-    </section>
-    <section className="metric-section" id="indicadores" aria-labelledby="indicators-title">
-      <div className="section-line"><h2 id="indicators-title">Qué publicar y bajo qué condición</h2><span><Database size={14} /> Catálogo · cohorte activa</span></div>
+    <section id="indicadores" aria-label="Indicadores del catálogo">
       <div className="metric-grid">{data.metrics.map((metric, i) => {
         const Icon = metricIcons[i]
-        const indicator = indicators[i]
-        const changes = { vista: i === 4 ? "escenarios" : "evidencia", caso: indicator.case, pagina: null }
+        const { title, link, target } = cards[i]
+        const arrow = <><span className="sr-only">{link}</span><ArrowRight size={14} aria-hidden="true" /></>
         return <Card key={metric.id} className="metric" data-kpi={metric.id}>
-          <div className="metric-label"><Icon size={16} /><h3>{metric.label}</h3></div>
-          <div className="metric-value">{metric.value}</div><p>{metric.detail}{i === 4 && ` · mínimo ${data.query.threshold}`}</p>
-          <p className="metric-condition">{indicator.condition}</p>
-          <Route className="metric-link" routes={routes} changes={i === 1 ? {} : changes}
-            focus={i === 1 ? "cobertura-financiera" : i === 4 ? "page-title" : "caso-auditado"}>{indicator.link} <ArrowRight size={13} aria-hidden="true" /></Route>
+          <div className="metric-label"><Icon size={16} aria-hidden="true" /><h3>{title}</h3></div>
+          <div className="metric-value" title={metric.detail}>{metric.value}</div>
+          <span className="sr-only">{metric.detail}</span>
+          {i === 0 ? <Route className="metric-link" routes={routes} changes={{ vista: "evidencia", caso: "AUD01", pagina: null }} focus={target}>{arrow}</Route>
+            : <a className="metric-link" href={`#${target}`} onClick={e => follow(e, routes, {}, target)}>{arrow}</a>}
         </Card>
       })}</div>
-      <details className="inline-details"><summary>Fórmulas, unidades y denominadores</summary>
-        <Table heads={["Indicador", "Regla", "Denominador o universo", "Procedencia"]}
-          rows={data.metrics.map(m => [`${m.id} · ${m.label}`, m.formula, m.base, m.source])} name="Ficha de indicadores" />
-      </details>
     </section>
     <div className="two-up">
-      <Panel title="Cobertura de presupuesto por año" note="Películas con presupuesto informado sobre las películas de cada año · filtros activos"
+      <Panel title="Presupuesto informado por año" note="% de películas con presupuesto informado"
         action={<a className="icon-button" href={routes.href({ exportar: "cobertura" })} download><span className="sr-only">Descargar cobertura por año</span><ArrowDownToLine size={16} /></a>}>
         <CoverageChart rows={data.trend} />
         <details className="inline-details"><summary>Ver valores por año</summary>
           <Table heads={["Año", "Con presupuesto", "Películas", "Cobertura"]} rows={data.trend.map(r => [r.year, integer.format(r.count), integer.format(r.total), r.label])} name="Cobertura por año" />
         </details>
       </Panel>
-      <Budget data={data} routes={routes} />
-    </div>
-    <div className="two-up">
-      <Panel title="Presencia por país" note={`Títulos únicos por país · máximo 5 países · ${integer.format(p.known)}/${integer.format(p.total)} IDs tienen país informado`}>
-        <CountryChart rows={p.rows} />
-        <p className="panel-note">{integer.format(p.associations)} asociaciones título–país en esta cohorte. Las coproducciones se cuentan en cada país asociado.</p>
+      <Panel id="titulos-por-pais" title="Títulos por país" note="Hasta cinco países por número de títulos asociados">
+        <CountryChart rows={p.rows} highlighted={country} />
         <details className="inline-details"><summary>Ver países y recuentos</summary>
+          <p className="panel-note">{integer.format(p.known)}/{integer.format(p.total)} títulos tienen país informado. Las coproducciones aportan a cada país asociado.</p>
           <Table heads={["País", "Títulos únicos"]} rows={p.rows.map(r => [r.label, r.display])} name="Países y títulos asociados" />
         </details>
       </Panel>
-      <Panel id="cobertura-financiera" title="Datos financieros informados" note="Películas de la selección activa · montos de origen mayores que cero"
-        action={<Route className="icon-button" routes={routes} changes={{ vista: "evidencia", caso: "AUD04", pagina: null }} focus="caso-auditado"><span className="sr-only">Revisar evidencia de taquilla</span><ArrowRight size={16} /></Route>}>
+    </div>
+    <div className="two-up">
+      <Panel id="cobertura-financiera" title="Datos financieros reportados" note="Presupuesto y taquilla de las películas seleccionadas"
+        action={<Route className="icon-button" routes={routes} changes={{ vista: "evidencia", caso: "AUD03", pagina: null }} focus="caso-auditado"><span className="sr-only">Ver evidencia de presupuesto</span><ArrowRight size={16} /></Route>}>
         <div className="coverage-list">{data.coverage.map(item => <div key={item.label}><span>{item.label}<small>{integer.format(item.count)}/{integer.format(item.total)} películas</small></span><strong>{item.value}</strong></div>)}</div>
       </Panel>
+      <Panel id="peliculas-valoradas" title="Películas mejor valoradas" note={`${data.query.threshold ? `Mínimo ${data.query.threshold} votos` : "Sin mínimo de votos"} · ${integer.format(data.ranking.eligible)} elegibles`}
+        action={<Route className="icon-button" routes={routes} changes={{ vista: "escenarios", pagina: null }} focus="page-title"><span className="sr-only">Comparar umbrales de votos</span><ArrowRight size={16} /></Route>}>
+        <Table heads={["Título", "Nota/10", "Votos"]} rows={data.ranking.rows.map(([, title, score, votes]) => [title, score, integer.format(votes)])} name="Películas mejor valoradas" />
+      </Panel>
     </div>
-    <ClaimTable data={data} routes={routes} />
+    <details className="inline-details"><summary>Definiciones de los indicadores</summary>
+      <Table heads={["Indicador", "Regla", "Denominador", "Procedencia"]}
+        rows={data.metrics.map(m => [m.label, m.formula, m.base, m.source])} name="Ficha de indicadores" />
+    </details>
   </div>
 }
 
@@ -223,7 +223,7 @@ function Evidence({ data, routes }: { data: Snapshot; routes: Routes }) {
         <h2 id="case-title">{decisions[claim.id]}</h2>
         <p>{claim.action}</p>
       </div>
-      <Route className="text-link" routes={routes} changes={{ vista: "dictamen", pagina: null }} focus="decisiones">Volver al dictamen</Route>
+      <Route className="text-link" routes={routes} changes={{ vista: "dictamen", pagina: null }} focus="page-title">Volver al resumen</Route>
     </section>
     <Panel title="Qué sustenta la decisión" note="Hallazgo en la publicación de referencia">
       <p className="case-result">{claim.result}</p>
@@ -262,6 +262,7 @@ function Evidence({ data, routes }: { data: Snapshot; routes: Routes }) {
           <a className="button secondary" href={routes.href({ exportar: "detalle" })} download>CSV de todo el detalle</a></div>
       </div>
     </details>}
+    <ClaimTable data={data} routes={routes} />
     </div>
   </div>
 }
@@ -317,7 +318,7 @@ function Scenarios({ data, routes }: { data: Snapshot; routes: Routes }) {
 }
 
 function App() {
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(true)
   const [search, setSearch] = useState(window.location.search)
   const [loaded, setLoaded] = useState<{ search: string; data: Snapshot }>()
   const [failure, setFailure] = useState<{ search: string; message: string }>()
@@ -379,7 +380,7 @@ function App() {
   }
   const routes = { navigate, href }
   const headings = { dictamen: "Streamview Indicator", evidencia: "Evidencia para decidir", escenarios: "Umbral de preselección" }
-  const subtitles = { dictamen: "Indicadores de catálogo para decisiones de publicación interna.", evidencia: "Elige un tema para revisar la recomendación y el hallazgo que la respalda.", escenarios: "Revisa cuántas películas quedan elegibles y cómo cambia el top 5." }
+  const subtitles = { dictamen: "", evidencia: "Elige un tema para revisar la recomendación y el hallazgo que la respalda.", escenarios: "Revisa cuántas películas quedan elegibles y cómo cambia el top 5." }
 
   return <div className="application">
     <a className="skip" href="#main">Saltar al contenido</a>
@@ -393,7 +394,7 @@ function App() {
           <BarChart3 size={20} strokeWidth={2.2} aria-hidden="true" /> Streamview Indicator
         </a>
       </div>
-      <span className="project-code">Riesgo de catálogo</span>
+      <span className="project-code">Catálogo audiovisual</span>
     </header>
     <div className="workspace" data-collapsed={collapsed}>
       <aside className="sidebar" id="workspace-sidebar">
@@ -411,7 +412,7 @@ function App() {
       </aside>
       <main id="main" tabIndex={-1} aria-busy={loading}>
         <div className="main-top"><div><div className="breadcrumb"><Layers3 size={14} /> Audiovisual 2.0 <span>/</span> {views.find(v => v.id === view)?.title}</div>
-          <h1 id="page-title" tabIndex={-1}>{headings[view]}</h1><p>{subtitles[view]}</p></div>
+          <h1 id="page-title" tabIndex={-1}>{headings[view]}</h1>{subtitles[view] && <p>{subtitles[view]}</p>}</div>
           {data && <Filters data={data} navigate={navigate} />}
         </div>
         <div className="sr-only" role="status">{loading ? "Actualizando indicadores" : data ? `Cohorte activa con ${integer.format(data.scope.titles)} títulos` : ""}</div>

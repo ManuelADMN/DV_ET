@@ -52,10 +52,12 @@ npm --prefix dashboard/web run build
 
 ## Recorrido sugerido del dashboard
 
-1. **Vista general**: los cinco KPI, la cobertura de presupuesto por año y el resumen de las doce afirmaciones.
-2. **Evidencia → AUD03**: el presupuesto promedio con vacíos contados como cero (US$ 9,24 M) frente al promedio de las películas que sí informan (US$ 27,66 M).
-3. **Evidencia → AUD06**: 10.955 títulos asociados a EE. UU. frente a 25.729 filas al cruzar países con géneros.
+1. **Resumen**: los cinco KPI, el presupuesto informado por año, los títulos por país, los datos financieros reportados y las películas mejor valoradas.
+2. **Evidencia → Presupuesto promedio (AUD03)**: el presupuesto promedio con vacíos contados como cero (US$ 9,24 M) frente al promedio de las películas que sí informan (US$ 27,66 M).
+3. **Evidencia → Presencia por país (AUD06)**: 10.955 títulos asociados a EE. UU. frente a 25.729 filas al cruzar países con géneros.
 4. **Escenarios**: cambiar el mínimo de votos de 10 a 50 y ver cómo cambia el top 5.
+
+La tabla con las doce afirmaciones auditadas y su dictamen está al final de la vista **Evidencia**.
 
 Para probar un caso sin datos se puede filtrar por película, 2024 y Chile: aparecen tres títulos, ninguno con presupuesto, y el promedio muestra «Sin datos».
 
