@@ -1,4 +1,4 @@
-# DV_ET · Streamview Indicator
+#Evaluación Final Transversal de Visualización de Datos · Streamview Indicator
 
 **Evaluación Final Transversal de Visualización de Datos** · ADY1104 · Sección 001D
 Caso G05 · Auditoría del dashboard heredado de Audiovisual 2.0
