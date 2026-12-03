@@ -1,0 +1,469 @@
+{
+  "anomalies_sha256": "c1107ecca4f447ab11ffc177221f08e4b4505100be6ceb3ebc3250d0cfa07ca6",
+  "anomaly_counts": {
+    "anio_estreno": 4,
+    "minmax_fuera": 553,
+    "popularidad_indice_fuente": 4,
+    "presupuesto_usd_copia_auditar": 829,
+    "taquilla_usd_copia_auditar": 808,
+    "votos_numero_fuente": 4
+  },
+  "filters": {
+    "eeuu": {
+      "both_n": 2471,
+      "budget_n": 3147,
+      "budget_sum": 122076367309,
+      "country_associations": 15591,
+      "country_known": 10955,
+      "movies": 7762,
+      "origins": {
+        "archivo_original_no_verificado": 10955
+      },
+      "revenue_n": 3296,
+      "titles": 10955
+    },
+    "ficcion": {
+      "both_n": 0,
+      "budget_n": 0,
+      "budget_sum": 0,
+      "country_associations": 570,
+      "country_known": 480,
+      "movies": 0,
+      "origins": {
+        "proyecto_cortometraje_ficticio_sintetico": 480
+      },
+      "revenue_n": 0,
+      "titles": 480
+    },
+    "filtrado": {
+      "both_n": 0,
+      "budget_n": 0,
+      "budget_sum": 0,
+      "country_associations": 6,
+      "country_known": 3,
+      "movies": 3,
+      "origins": {
+        "archivo_original_no_verificado": 3
+      },
+      "revenue_n": 0,
+      "titles": 3
+    },
+    "mixto_chile": {
+      "both_n": 6,
+      "budget_n": 10,
+      "budget_sum": 82245070,
+      "country_associations": 321,
+      "country_known": 207,
+      "movies": 55,
+      "origins": {
+        "archivo_original_no_verificado": 172,
+        "proyecto_cortometraje_ficticio_sintetico": 35
+      },
+      "revenue_n": 17,
+      "titles": 207
+    },
+    "original": {
+      "both_n": 3540,
+      "budget_n": 4847,
+      "budget_sum": 140268667403,
+      "country_associations": 37628,
+      "country_known": 29730,
+      "movies": 16000,
+      "origins": {
+        "archivo_original_no_verificado": 31991
+      },
+      "revenue_n": 5645,
+      "titles": 31991
+    },
+    "peliculas": {
+      "both_n": 3540,
+      "budget_n": 4847,
+      "budget_sum": 140268667403,
+      "country_associations": 21682,
+      "country_known": 15534,
+      "movies": 16000,
+      "origins": {
+        "archivo_original_no_verificado": 16000
+      },
+      "revenue_n": 5645,
+      "titles": 16000
+    },
+    "series": {
+      "both_n": 0,
+      "budget_n": 0,
+      "budget_sum": 0,
+      "country_associations": 15946,
+      "country_known": 14196,
+      "movies": 0,
+      "origins": {
+        "archivo_original_no_verificado": 15991
+      },
+      "revenue_n": 0,
+      "titles": 15991
+    },
+    "total": {
+      "both_n": 3540,
+      "budget_n": 4847,
+      "budget_sum": 140268667403,
+      "country_associations": 38198,
+      "country_known": 30210,
+      "movies": 16000,
+      "origins": {
+        "archivo_original_no_verificado": 31991,
+        "proyecto_cortometraje_ficticio_sintetico": 480
+      },
+      "revenue_n": 5645,
+      "titles": 32471
+    },
+    "vacio": {
+      "both_n": 0,
+      "budget_n": 0,
+      "budget_sum": 0,
+      "country_associations": 0,
+      "country_known": 0,
+      "movies": 0,
+      "origins": {},
+      "revenue_n": 0,
+      "titles": 0
+    }
+  },
+  "finance": {
+    "both_n": 124,
+    "budget_n": 171,
+    "budget_sum": 4729155354,
+    "movies": 512,
+    "revenue_n": 192
+  },
+  "metadata": {
+    "language_pending": 1080,
+    "movie_pop_display": "20.38",
+    "movies_2025": 1000,
+    "origin_dates": 31991,
+    "pop_ratio_display": "3.18",
+    "series_2025": 991,
+    "series_pop_display": "64.88"
+  },
+  "perfect": [
+    35,
+    1,
+    3
+  ],
+  "ranking_eligible": {
+    "0": 15106,
+    "10": 14183,
+    "50": 12185
+  },
+  "rankings": {
+    "0": [
+      {
+        "anio_estreno": 2024,
+        "contenido_id": "MOV_1164488",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Balota",
+        "voto_promedio_fuente": "10.0",
+        "votos_numero_fuente": 3
+      },
+      {
+        "anio_estreno": 2024,
+        "contenido_id": "MOV_1317572",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "The Williams",
+        "voto_promedio_fuente": "10.0",
+        "votos_numero_fuente": 3
+      },
+      {
+        "anio_estreno": 2023,
+        "contenido_id": "MOV_1149913",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "TOGEFILM - Mei Mei",
+        "voto_promedio_fuente": "10.0",
+        "votos_numero_fuente": 2
+      },
+      {
+        "anio_estreno": 2017,
+        "contenido_id": "MOV_501007",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "It",
+        "voto_promedio_fuente": "10.0",
+        "votos_numero_fuente": 2
+      },
+      {
+        "anio_estreno": 2021,
+        "contenido_id": "MOV_938086",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Dangerous Younger Cousin",
+        "voto_promedio_fuente": "10.0",
+        "votos_numero_fuente": 2
+      }
+    ],
+    "10": [
+      {
+        "anio_estreno": 2017,
+        "contenido_id": "MOV_484133",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Nude",
+        "voto_promedio_fuente": "9.5",
+        "votos_numero_fuente": 161
+      },
+      {
+        "anio_estreno": 2024,
+        "contenido_id": "MOV_1130276",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Succubus",
+        "voto_promedio_fuente": "9.5",
+        "votos_numero_fuente": 157
+      },
+      {
+        "anio_estreno": 2023,
+        "contenido_id": "MOV_1134055",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Kill Shot",
+        "voto_promedio_fuente": "9.3",
+        "votos_numero_fuente": 158
+      },
+      {
+        "anio_estreno": 2012,
+        "contenido_id": "MOV_1280407",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Flow",
+        "voto_promedio_fuente": "9.3",
+        "votos_numero_fuente": 30
+      },
+      {
+        "anio_estreno": 2012,
+        "contenido_id": "MOV_492815",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Behind the Fright: The Making of American Horror Story",
+        "voto_promedio_fuente": "9.2",
+        "votos_numero_fuente": 15
+      }
+    ],
+    "50": [
+      {
+        "anio_estreno": 2017,
+        "contenido_id": "MOV_484133",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Nude",
+        "voto_promedio_fuente": "9.5",
+        "votos_numero_fuente": 161
+      },
+      {
+        "anio_estreno": 2024,
+        "contenido_id": "MOV_1130276",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Succubus",
+        "voto_promedio_fuente": "9.5",
+        "votos_numero_fuente": 157
+      },
+      {
+        "anio_estreno": 2023,
+        "contenido_id": "MOV_1134055",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "Kill Shot",
+        "voto_promedio_fuente": "9.3",
+        "votos_numero_fuente": 158
+      },
+      {
+        "anio_estreno": 2020,
+        "contenido_id": "MOV_730647",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": 8954945,
+        "tipo_origen": "Movie",
+        "titulo": "Break the Silence: The Movie",
+        "voto_promedio_fuente": "9.0",
+        "votos_numero_fuente": 183
+      },
+      {
+        "anio_estreno": 2020,
+        "contenido_id": "MOV_753230",
+        "origen_registro": "archivo_original_no_verificado",
+        "presupuesto_usd_fuente": null,
+        "recaudacion_usd_fuente": null,
+        "tipo_origen": "Movie",
+        "titulo": "The Three Deaths of Marisela Escobedo",
+        "voto_promedio_fuente": "8.9",
+        "votos_numero_fuente": 228
+      }
+    ]
+  },
+  "scope": {
+    "catalog_titles": 32471,
+    "country_pairs": 38198,
+    "extract_titles": 1000,
+    "fiction_titles": 480,
+    "genre_pairs": 66269,
+    "language_rows": 32471,
+    "origin_full_cross_rows": 86046,
+    "original_country_known": 29730,
+    "original_movies": 16000,
+    "original_multi_country": 5364,
+    "original_series": 15991,
+    "original_titles": 31991,
+    "usa_cross_rows": 25729,
+    "usa_titles": 10955
+  },
+  "sources": {
+    "BASE_COMUN.zip": "f1105084400cf8cb57b4f2bb981c87ec25a3f9049aaeca1ef2397f71be0584c4",
+    "G05_AUDITORIA_KPI.zip": "6613acea85ffdd7a8fc32e8aa7474e0af08b09fd1438fd7f2af289bdeeb207e3"
+  },
+  "validation_sha256": "6a3a91ccfb1b731f32768719aa1b9b87261282d2c8ac167b3c4c0e943fb0f976",
+  "version": "g05-reconstruida-1.0.0",
+  "yearly": {
+    "2010": {
+      "both_n": 288,
+      "budget_n": 403,
+      "budget_sum": 10177275068,
+      "movies": 1000,
+      "revenue_n": 393
+    },
+    "2011": {
+      "both_n": 293,
+      "budget_n": 413,
+      "budget_sum": 9795621570,
+      "movies": 1000,
+      "revenue_n": 419
+    },
+    "2012": {
+      "both_n": 264,
+      "budget_n": 373,
+      "budget_sum": 9545860120,
+      "movies": 1000,
+      "revenue_n": 432
+    },
+    "2013": {
+      "both_n": 286,
+      "budget_n": 391,
+      "budget_sum": 10016246130,
+      "movies": 1000,
+      "revenue_n": 427
+    },
+    "2014": {
+      "both_n": 271,
+      "budget_n": 363,
+      "budget_sum": 9346080392,
+      "movies": 1000,
+      "revenue_n": 414
+    },
+    "2015": {
+      "both_n": 261,
+      "budget_n": 353,
+      "budget_sum": 9330934227,
+      "movies": 1000,
+      "revenue_n": 399
+    },
+    "2016": {
+      "both_n": 285,
+      "budget_n": 371,
+      "budget_sum": 10763225749,
+      "movies": 1000,
+      "revenue_n": 409
+    },
+    "2017": {
+      "both_n": 256,
+      "budget_n": 335,
+      "budget_sum": 9853441829,
+      "movies": 1000,
+      "revenue_n": 411
+    },
+    "2018": {
+      "both_n": 247,
+      "budget_n": 322,
+      "budget_sum": 9312736164,
+      "movies": 1000,
+      "revenue_n": 387
+    },
+    "2019": {
+      "both_n": 227,
+      "budget_n": 282,
+      "budget_sum": 9053696198,
+      "movies": 1000,
+      "revenue_n": 378
+    },
+    "2020": {
+      "both_n": 119,
+      "budget_n": 169,
+      "budget_sum": 4164173309,
+      "movies": 1000,
+      "revenue_n": 270
+    },
+    "2021": {
+      "both_n": 154,
+      "budget_n": 207,
+      "budget_sum": 7755839192,
+      "movies": 1000,
+      "revenue_n": 293
+    },
+    "2022": {
+      "both_n": 174,
+      "budget_n": 243,
+      "budget_sum": 8182316549,
+      "movies": 1000,
+      "revenue_n": 311
+    },
+    "2023": {
+      "both_n": 200,
+      "budget_n": 241,
+      "budget_sum": 10330344681,
+      "movies": 1000,
+      "revenue_n": 333
+    },
+    "2024": {
+      "both_n": 190,
+      "budget_n": 246,
+      "budget_sum": 8974383147,
+      "movies": 1000,
+      "revenue_n": 331
+    },
+    "2025": {
+      "both_n": 25,
+      "budget_n": 135,
+      "budget_sum": 3666493078,
+      "movies": 1000,
+      "revenue_n": 38
+    }
+  },
+  "zeros": [
+    4560,
+    17
+  ]
+}

@@ -1,0 +1,13 @@
+﻿indicador_id,afirmacion_heredada,valor_dashboard_heredado,unidad,metodo_declarado,comentario_gerencia
+AUD01,El catálogo tiene 32.000 títulos únicos,32000,títulos,contar filas fuente,La cantidad original era 32.000
+AUD02,Todas las series tienen exactamente una temporada,15991,series,leer campo duration,Usar para planificar catálogo
+AUD03,El 100% de películas tiene presupuesto cuantificado,100,porcentaje,presupuesto >= 0,No hay valores nulos en origen
+AUD04,Las películas sin taquilla declarada generaron cero dólares,0,USD,sumar revenue cuando es 0,Ignorar ventas no reportadas
+AUD05,La popularidad media de series duplica la de películas y mide espectadores,2,veces,comparar popularity,Comparación directa entre categorías
+AUD06,El país con más títulos concentra exactamente sus participaciones,10956,producciones de EE.UU.,sumar participación en países,Las coproducciones no repiten títulos
+AUD07,"Las películas con puntaje 10 son las mejor valoradas, sin excepciones",10,puntos,ordenar voto_promedio,No ponderar el número de votos
+AUD08,Los 1.000 registros de 2025 representan la producción mundial de ese año,1000,títulos,contar año de estreno,Series y películas tienen cuota fija anual
+AUD09,Las fechas date_added representan necesariamente alta en Netflix,100,porcentaje,interpretar nombre campo,No comprobamos la plataforma
+AUD10,El promedio de votos corresponde a todos los registros con voto=0,0,promedio,tratar valores sin votos como cero,No distinguir ausencias
+AUD11,32.000 filmes y series tienen idioma disponible para reproducir doblaje,32000,títulos,usar campo language como doblaje,Es idioma original fuente
+AUD12,El retorno de inversión de las series equivale a revenue/budget,1,razón,usar campos de película,Series carecen de ambos campos
